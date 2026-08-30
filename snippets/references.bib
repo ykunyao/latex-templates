@@ -1,0 +1,44 @@
+% 常用 BibTeX 条目类型示例：article / inproceedings / book / phdthesis / misc
+% 使用方法：复制到文档同目录，正文中 \cite{key}，导言区外写
+%   \bibliographystyle{plain}   % 或 abbrv / unsrt / ieee / gb7714-2015（需 gbt7714 宏包）
+%   \bibliography{references}
+% 用 latexmk 或 xelatex + bibtex + xelatex ×2 编译。
+
+@article{lecun2015deep,
+  title   = {Deep learning},
+  author  = {LeCun, Yann and Bengio, Yoshua and Hinton, Geoffrey},
+  journal = {Nature},
+  volume  = {521},
+  number  = {7553},
+  pages   = {436--444},
+  year    = {2015}
+}
+
+@inproceedings{vaswani2017attention,
+  title     = {Attention is all you need},
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and others},
+  booktitle = {Advances in Neural Information Processing Systems},
+  pages     = {5998--6008},
+  year      = {2017}
+}
+
+@book{knuth1986,
+  title     = {The \TeX{}book},
+  author    = {Knuth, Donald Ervin},
+  publisher = {Addison-Wesley},
+  year      = {1986}
+}
+
+@phdthesis{zhang2020thesis,
+  title  = {学位论文标题示例},
+  author = {张三},
+  school = {某大学},
+  year   = {2020}
+}
+
+@misc{overleaf2024,
+  title        = {Overleaf Documentation},
+  howpublished = {\url{https://www.overleaf.com/learn}},
+  year         = {2024},
+  note         = {Accessed: 2026-08-30}
+}

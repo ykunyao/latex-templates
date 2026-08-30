@@ -1,0 +1,35 @@
+# ---- LaTeX 编译产物 ----
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.spl
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.vrb
+*.xdv
+
+# ---- 编辑器与系统文件 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*~
+*.bak
+
+# ---- 本地输出目录 ----
+build/
+
+# 注意：不忽略 *.pdf，方便提交图片用 PDF；
+# 生成的成稿 PDF 请不要 git add 或先移出仓库。

@@ -1,0 +1,59 @@
+% !TEX program = xelatex
+% 代码高亮速查（listings）
+% 所需宏包：listings, xcolor
+% 更漂亮的 minted 方案见文末注释（需要 Python Pygments）。
+\documentclass[UTF8]{ctexart}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% 全局代码样式（\lstset 一次，全文生效）
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\small,                    % 代码字体
+  keywordstyle=\color{blue!70!black}\bfseries,   % 关键字
+  commentstyle=\color{gray}\itshape,             % 注释
+  stringstyle=\color{teal},                      % 字符串
+  numbers=left, numberstyle=\tiny\color{gray},   % 行号
+  frame=single,                                  % 边框
+  breaklines=true,                               % 自动换行
+  showstringspaces=false,                        % 不显示空格标记
+  tabsize=4,
+}
+
+\begin{document}
+
+行内代码：\verb|pip install numpy|。
+
+\begin{lstlisting}[caption={Python 示例}, label={lst:demo}]
+def fib(n):
+    """Return the n-th Fibonacci number."""
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+\end{lstlisting}
+
+如代码~\ref{lst:demo} 所示，\verb|\lstinputlisting{main.py}| 可以直接引入外部源文件。
+
+\begin{lstlisting}[language=C++, caption={临时换语言}]
+#include <iostream>
+int main() {
+    std::cout << "hello" << std::endl;
+    return 0;
+}
+\end{lstlisting}
+
+% ---------- 其他技巧 ----------
+% 1) 单段代码局部覆盖样式：[caption=..., basicstyle=\ttfamily\footnotesize]
+% 2) 行号从 100 开始：[firstnumber=100]
+% 3) 代码块内出现中文注释时，XeLaTeX 编译一般可直接显示；
+%    pdfLaTeX 需要额外处理，建议中文文档一律用 XeLaTeX。
+
+% ---------- minted 方案（高亮更好，依赖 Python） ----------
+%   1) pip install pygments
+%   2) 导言区 \usepackage{minted}
+%   3) 编译加参数：xelatex -shell-escape main.tex
+%   4) 用法：\begin{minted}{python} ... \end{minted}
+
+\end{document}

@@ -1,0 +1,99 @@
+% !TEX program = xelatex
+% 插图语法速查（单图、并排、子图、文字环绕、TikZ）
+% 所需宏包：graphicx, subcaption, wrapfig, tikz
+% 示例图 example-image / example-image-a / example-image-b 由 TeX Live 的
+% mwe 宏包自带，仅作占位；正式使用时换成自己的图片文件（png/jpg/pdf 均可）。
+\documentclass[UTF8]{ctexart}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{subcaption}   % 子图（同一 figure 内 a/b/c 编号）
+\usepackage{wrapfig}      % 文字环绕
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+\begin{document}
+
+\section{单图}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{example-image}
+  \caption{单图示例}
+  \label{fig:single}
+\end{figure}
+
+常用选项：\verb|width=0.8\textwidth|、\verb|height=5cm|、同时缩放不变形用
+\verb|keepaspectratio|；裁剪 \verb|trim={左 下 右 上}, clip|（单位可带 cm）。
+
+\section{并排两个独立图（各自有编号）}
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{example-image-a}
+    \caption{左图}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{example-image-b}
+    \caption{右图}
+  \end{minipage}
+\end{figure}
+
+\section{子图（共用一个编号）}
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.45\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{example-image-a}
+    \caption{第一个子图}
+    \label{fig:demo-a}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.45\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{example-image-b}
+    \caption{第二个子图}
+    \label{fig:demo-b}
+  \end{subfigure}
+  \caption{整体标题：图~\ref{fig:demo}(a) 与 (b)}
+  \label{fig:demo}
+\end{figure}
+
+\section{文字环绕（wrapfigure）}
+\begin{wrapfigure}{r}{0.4\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{example-image}
+  \caption{环绕图}
+\end{wrapfigure}
+这段文字会环绕在图片左侧。参数依次为位置（\verb|r| 右 / \verb|l| 左）与占版面宽度。
+环绕排版对段落顺序敏感，一般紧跟其后的一段文字即被环绕；若效果异常，把图片放到
+段落前一行通常即可解决。
+
+\section{TikZ：流程图}
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      node distance=1.6cm,
+      box/.style={draw, rounded corners, minimum width=2.4cm, minimum height=0.8cm},
+      arrow/.style={-{Stealth}}]
+    \node[box] (data)   {数据};
+    \node[box, right=of data]   (model)  {模型};
+    \node[box, right=of model]  (result) {结果};
+    \draw[arrow] (data)   -- node[above, font=\footnotesize] {预处理} (model);
+    \draw[arrow] (model)  -- node[above, font=\footnotesize] {推理}   (result);
+  \end{tikzpicture}
+  \caption{TikZ 流程图}
+\end{figure}
+
+\section{TikZ：函数图像}
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.8]
+    \draw[->] (-0.5,0) -- (6.5,0) node[below] {$x$};
+    \draw[->] (0,-0.5) -- (0,4.5) node[left]  {$y$};
+    \draw[domain=0:6, smooth, thick] plot (\x, {0.12*\x*\x});
+    \draw[dashed] (3,0) -- (3,1.08) -- (0,1.08) node[left] {$f(3)$};
+  \end{tikzpicture}
+  \caption{TikZ 函数图像 $y = 0.12x^2$}
+\end{figure}
+
+\end{document}

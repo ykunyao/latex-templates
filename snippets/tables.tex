@@ -1,0 +1,85 @@
+% !TEX program = xelatex
+% 表格语法速查（三线表、合并单元格、自动列宽、跨页长表）
+% 所需宏包：booktabs, multirow, tabularx, longtable（+ caption 可选）
+\documentclass[UTF8]{ctexart}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{booktabs}      % \toprule \midrule \bottomrule \cmidrule
+\usepackage{multirow}      % 纵向合并
+\usepackage{tabularx}      % 自动列宽
+\usepackage{longtable}     % 跨页长表
+\usepackage{caption}
+
+\begin{document}
+
+\section{标准三线表（booktabs）}
+\begin{table}[htbp]
+  \centering
+  \caption{模型对比}
+  \label{tab:compare}
+  \begin{tabular}{lcc}
+    \toprule
+    方法 & 准确率 (\%) & 耗时 (s) \\
+    \midrule
+    基线 & 85.3 & 12.4 \\
+    本文 & \textbf{91.7} & \textbf{8.9} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+要点：
+\begin{itemize}
+  \item 列格式 \verb|l/c/r| 为左/中/右对齐，\verb|p{3cm}| 固定宽度自动换行；
+  \item 浮动位置 \verb|[htbp]|（here/top/bottom/page），一般写这个组合最稳；
+  \item \verb|\label| 必须放在 \verb|\caption| 之后才能正确引用。
+\end{itemize}
+
+\section{合并单元格}
+\begin{table}[htbp]
+  \centering
+  \caption{multirow 与 multicolumn}
+  \begin{tabular}{llcc}
+    \toprule
+    \multirow{2}{*}{数据集} & \multicolumn{2}{c}{指标} \\
+    \cmidrule(lr){2-3}
+      & 准确率 & F1 \\
+    \midrule
+    A & 90.1 & 88.5 \\
+    B & 87.4 & 86.2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\verb|\multirow{行数}{宽度}{内容}| 纵向合并；\verb|\multicolumn{列数}{格式}{内容}|
+横向合并（可顺带改对齐格式）；\verb|\cmidrule(lr){起-止}| 画部分横线。
+
+\section{自动列宽（tabularx）}
+\begin{table}[htbp]
+  \centering
+  \begin{tabularx}{\textwidth}{lX}
+    \toprule
+    缩写 & 含义 \\
+    \midrule
+    LaTeX & 一种基于 TeX 的排版系统。大写 X 列会自动占满剩余宽度并换行，适合术语表、说明表。 \\
+    TikZ  & LaTeX 内置绘图语言，本仓库 snippets/figures.tex 有示例。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{跨页长表（longtable）}
+\begin{longtable}{lll}
+  \caption{长表示例（数据多到一页放不下时用）} \label{tab:long} \\
+  \toprule
+  序号 & 名称 & 说明 \\
+  \midrule
+  \endfirsthead
+  \caption[]{（续表）} \\
+  \toprule
+  序号 & 名称 & 说明 \\
+  \midrule
+  \endhead
+  1 & 项目一 & …… \\
+  2 & 项目二 & …… \\
+  \bottomrule
+\end{longtable}
+
+\end{document}

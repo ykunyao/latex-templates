@@ -1,0 +1,88 @@
+% !TEX program = pdflatex
+% ==========================================================
+% English article skeleton
+% Compile: pdflatex main.tex  (or latexmk -pdf main.tex)
+% ==========================================================
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=blue, urlcolor=blue]{hyperref}
+
+% ---------- theorem environments ----------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}
+
+% ---------- custom commands ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+
+\title{Paper Title}
+\author{Author Name \\ \small Institution, City, Country \\ \small \texttt{email@example.com}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper studies ...
+\end{abstract}
+
+\section{Introduction}
+Inline math such as $a^2 + b^2 = c^2$, cross-references such as
+Section~\ref{sec:method}, and citations such as~\cite{knuth1986}.
+
+\section{Method}
+\label{sec:method}
+
+\begin{definition}[Objective]
+Given a training set $\{(x_i, y_i)\}_{i=1}^{n}$, solve
+\begin{equation}
+\label{eq:objective}
+\min_{w} \; \frac{1}{n} \sum_{i=1}^{n} \ell\big(f_w(x_i),\, y_i\big) + \lambda \norm{w}^2.
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Convergence]
+Under assumptions ... the algorithm converges.
+\begin{proof}
+Proof sketch ...
+\end{proof}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{A sample booktabs table.}
+\label{tab:demo}
+\begin{tabular}{lcc}
+\toprule
+Method & Accuracy (\%) & Time (s) \\
+\midrule
+Baseline & 85.3 & 12.4 \\
+Ours & \textbf{91.7} & \textbf{8.9} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+...
+
+% ---------- references (manual, compiles in one pass) ----------
+\begin{thebibliography}{9}
+\bibitem{knuth1986} Knuth D E. \emph{The \TeX{}book}. Addison-Wesley, 1986.
+\end{thebibliography}
+
+% To use BibTeX instead: remove thebibliography above and use
+%   \bibliographystyle{plain}
+%   \bibliography{references}
+% with snippets/references.bib copied next to this file.
+
+\end{document}

@@ -1,0 +1,105 @@
+% !TEX program = xelatex
+% 数学公式与环境速查
+% 所需宏包：amsmath, amssymb, amsthm, mathtools, mathrsfs
+% 用法：把需要的段落连同上述宏包一起拷进自己的文档。
+\documentclass[UTF8]{ctexart}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{mathrsfs}                 % 花体 \mathscr
+\newcommand{\R}{\mathbb{R}}
+
+\begin{document}
+
+\section{行内与行间公式}
+行内公式 $a^2+b^2=c^2$；无编号行间公式用 \verb|\[ ... \]|：
+\[
+  \int_{-\infty}^{\infty} e^{-x^2}\,\mathrm{d}x = \sqrt{\pi}
+\]
+
+\section{编号公式与引用}
+\begin{equation}
+  \label{eq:gauss}
+  \nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}
+\end{equation}
+如式~\eqref{eq:gauss} 所示（\verb|\eqref| 自带括号）。
+
+\section{多行对齐}
+每行独立编号，\verb|\notag| 去掉某行编号：
+\begin{align}
+  f(x) &= (x+1)^2 \notag \\
+       &= x^2 + 2x + 1 \label{eq:expand}
+\end{align}
+多行共用一个编号（如优化问题）用 equation + aligned：
+\begin{equation}
+\begin{aligned}
+  \min_{w} \quad & \frac{1}{n}\sum_{i=1}^{n} \ell\big(f_w(x_i),\, y_i\big) \\
+  \text{s.t.} \quad & w \in \R^d, \quad \lVert w \rVert_1 \le \tau
+\end{aligned}
+\end{equation}
+
+\section{分段函数与方程组}
+\begin{equation}
+  f(x) =
+  \begin{cases}
+    1,  & x > 0 \\
+    0,  & x = 0 \\
+    -1, & x < 0
+  \end{cases}
+\end{equation}
+
+\section{矩阵}
+\[
+  A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}
+  \qquad
+  B = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}
+  \qquad
+  |C| = \begin{vmatrix} 1 & 2 \\ 3 & 4 \end{vmatrix}
+\]
+行内小矩阵：$\big(\begin{smallmatrix} 1 & 0 \\ 0 & 1 \end{smallmatrix}\big)$。
+
+分块矩阵（$O$ 为零子块）：
+\[
+  M = \begin{pmatrix}
+        A & O \\
+        O & B
+      \end{pmatrix},
+  \qquad
+  D = \begin{pmatrix}
+        \lambda_1 & & \\
+                  & \ddots & \\
+                  &        & \lambda_n
+      \end{pmatrix}
+\]
+
+\section{定界符自适应}
+用 \verb|\left ... \right| 让括号随内容变高：
+\[
+  \left( \sum_{i=1}^{n} a_i \right)^{2}
+  \qquad\text{对比}\qquad
+  (\sum_{i=1}^{n} a_i)^{2}
+\]
+
+\section{公式中的文字与标注}
+\[
+  \mathcal{L} = \underbrace{\frac{1}{n}\sum_{i=1}^{n} \ell_i}_{\text{经验风险}}
+              + \underbrace{\lambda \lVert w \rVert^2}_{\text{正则项}}
+\]
+带文字的箭头：$A \xrightarrow{\text{训练}} B$，上下双标注 $A \xrightarrow[\text{下}]{\text{上}} B$。
+条件求和下标换行：$\sum_{\substack{i=1 \\ i \ne j}}^{n} a_i$。
+
+\section{常用符号速查}
+\begin{itemize}
+  \item 字体：$\mathcal{L}$（\verb|\mathcal|）、$\mathscr{L}$（\verb|\mathscr|）、
+        $\mathbb{R}, \mathbb{N}, \mathbb{E}$（\verb|\mathbb|）、$\mathbf{w}$（粗体）
+  \item 范数与内积：$\lVert x \rVert$、$\langle x, y \rangle$
+  \item 帽子与横线：$\hat{x}, \tilde{x}, \bar{x}, \overline{A}, \underline{v}$
+  \item 同余：$a \equiv b \pmod{n}$
+  \item 二项式系数：$\binom{n}{k}$
+  \item 常用集合与算子：$\in, \notin, \subset, \subseteq, \cup, \cap, \emptyset,
+        \forall, \exists, \rightarrow, \Rightarrow, \leftrightarrow, \propto, \sim$
+  \item 希腊字母常用：$\alpha \beta \gamma \delta \epsilon \varepsilon \theta
+        \lambda \mu \rho \sigma \tau \phi \varphi \omega$；
+        大写：$\Gamma \Delta \Theta \Lambda \Sigma \Phi \Omega$
+\end{itemize}
+
+\end{document}

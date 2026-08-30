@@ -1,0 +1,102 @@
+% !TEX program = xelatex
+% ==========================================================
+% 中文文章骨架（ctexart）
+% 编译：xelatex main.tex（或 latexmk -xelatex main.tex）
+% ==========================================================
+\documentclass[UTF8, a4paper, zihao=-4]{ctexart}
+
+% ---------- 页面 ----------
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{indentfirst}              % 首段也缩进
+\linespread{1.35}
+
+% ---------- 常用宏包 ----------
+\usepackage{amsmath, amssymb, amsthm} % 数学
+\usepackage{graphicx}                 % 插图
+\usepackage{booktabs}                 % 三线表
+\usepackage{multirow}                 % 表格合并单元格
+\usepackage{caption}                  % 图表标题格式
+\usepackage{hyperref}                 % 超链接（一般放最后）
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=blue, urlcolor=blue}
+
+% ---------- 定理环境（中文） ----------
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}{定义}[section]
+\newtheorem{example}{例}
+\renewcommand{\proofname}{证明}
+
+% ---------- 自定义命令 ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+
+% ---------- 标题信息 ----------
+\title{论文标题}
+\author{张三 \\ \small 某大学 某学院，城市 100000 \\ \small \texttt{zhangsan@example.com}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+这里写摘要，一般 200--300 字，概括研究问题、方法与主要结论。
+
+\noindent\textbf{关键词：}关键词一；关键词二；关键词三
+\end{abstract}
+
+\section{引言}
+这里是引言。行内公式如 $a^2 + b^2 = c^2$，交叉引用如第~\ref{sec:method}~节，
+引用文献如~\cite{knuth1986}。
+
+\section{方法}
+\label{sec:method}
+
+\begin{definition}[目标函数]
+给定训练集 $\{(x_i, y_i)\}_{i=1}^{n}$，求解
+\begin{equation}
+\label{eq:objective}
+\min_{w} \; \frac{1}{n} \sum_{i=1}^{n} \ell\big(f_w(x_i),\, y_i\big) + \lambda \norm{w}^2,
+\end{equation}
+其中 $\ell(\cdot,\cdot)$ 为损失函数，$\lambda > 0$ 为正则化系数。
+\end{definition}
+
+\begin{theorem}[收敛性]
+设损失函数满足……则算法在……条件下收敛。
+\begin{proof}
+证明过程……
+\end{proof}
+\end{theorem}
+
+表~\ref{tab:demo} 给出示例三线表；更多语法见 snippets/ 目录。
+
+\begin{table}[htbp]
+\centering
+\caption{示例三线表}
+\label{tab:demo}
+\begin{tabular}{lcc}
+\toprule
+方法 & 准确率 (\%) & 时间 (s) \\
+\midrule
+基线方法 & 85.3 & 12.4 \\
+本文方法 & \textbf{91.7} & \textbf{8.9} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{结论}
+结论内容……未来工作……
+
+% ---------- 参考文献（手动方式，单遍编译即可） ----------
+\begin{thebibliography}{9}
+\bibitem{knuth1986} Knuth D E. \emph{The \TeX{}book}. Addison-Wesley, 1986.
+\end{thebibliography}
+
+% 若改用 BibTeX：删除上面的 thebibliography 环境，改用
+%   \bibliographystyle{plain}
+%   \bibliography{references}
+% 并把 snippets/references.bib 复制到本文档同目录（需 bibtex 或 latexmk 编译）。
+
+\end{document}

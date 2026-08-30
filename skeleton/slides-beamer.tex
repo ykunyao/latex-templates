@@ -1,0 +1,68 @@
+% !TEX program = xelatex
+% ==========================================================
+% Beamer 幻灯片骨架（16:9，中文）
+% 编译：xelatex slides.tex
+% ==========================================================
+\documentclass[aspectratio=169, 11pt]{beamer}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}    % 去掉右下角导航符号
+\setbeamertemplate{caption}[numbered]
+
+\title[短标题]{报告标题}
+\subtitle{副标题（可选）}
+\author{报告人：张三}
+\institute{某大学 某学院}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{目录}
+  \tableofcontents
+\end{frame}
+
+\section{背景}
+\begin{frame}{研究背景}
+  \begin{itemize}
+    \item 第一点……
+    \item 第二点……
+    \item 第三点……
+  \end{itemize}
+  \vspace{1em}
+  行内公式 $E = mc^2$；行间公式：
+  \begin{equation*}
+    \nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}
+  \end{equation*}
+\end{frame}
+
+\section{方法}
+\begin{frame}{两栏示例}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      左栏文字……
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{要点}
+        右栏内容……
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{}
+  \begin{center}
+    \Huge 谢谢！\\[1em]
+    \large Q \& A
+  \end{center}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,42 @@
+% !TEX program = xelatex
+% 算法伪代码速查（algorithm 浮动体 + algpseudocode 语法）
+% 所需宏包：algorithm, algpseudocode, amsmath
+\documentclass[UTF8]{ctexart}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{algorithm}      % 算法浮动体（自动编号 + 目录条目）
+\usepackage{algpseudocode}  % 伪代码语法
+
+% 把默认的 Require/Ensure 改成中文
+\algrenewcommand\algorithmicrequire{\textbf{输入:}}
+\algrenewcommand\algorithmicensure{\textbf{输出:}}
+
+\begin{document}
+
+\begin{algorithm}[htbp]
+  \caption{梯度下降}
+  \label{alg:gd}
+  \begin{algorithmic}[1]        % 可选参数 [1] = 显示行号
+    \Require 初始参数 $w_0$，学习率 $\eta$，最大迭代数 $T$，阈值 $\epsilon$
+    \Ensure 最优参数 $w^{*}$
+    \For{$t = 1, 2, \dots, T$}
+      \State 计算梯度 $g_t \gets \nabla L(w_{t-1})$
+      \State 更新参数 $w_t \gets w_{t-1} - \eta \, g_t$
+      \If{$\lVert g_t \rVert < \epsilon$}
+        \State \textbf{break} \Comment{提前停止}
+      \EndIf
+    \EndFor
+    \State \Return $w_T$
+  \end{algorithmic}
+\end{algorithm}
+
+如算法~\ref{alg:gd} 所示。常用语句：
+\verb|\For{}...\EndFor|、\verb|\While{}...\EndWhile|、\verb|\If{}...\ElsIf{}...\Else...\EndIf|、
+\verb|\State|（普通语句）、\verb|\Function{名}{参}...\EndFunction|、\verb|\Comment{}|（行尾注释）。
+
+% 不需要浮动体（固定在当前位置）时，用：
+%   \usepackage{algorithm}
+%   \begin{algorithm}[H]   % 需 \usepackage{float} 后 [H] 才生效
+% 或者直接用无编号环境 algorithmic。
+
+\end{document}
